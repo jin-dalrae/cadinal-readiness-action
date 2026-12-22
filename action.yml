@@ -101,5 +101,5 @@ outputs:
     description: 'Local repository static Agent-Readiness letter grade, if local-scan ran.'
 
 runs:
-  using: 'node20'
+  using: 'node24'
   main: 'src/index.mjs'

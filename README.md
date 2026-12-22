@@ -7,7 +7,7 @@
 Automatically comment live **Agent-Readiness** (`robots.txt`, `llms.txt`, `SKILL.md`, A2A `agent-card.json`, OpenAPI, SSR token budget) and **MCP Server Inspector** (`initialize`, `tools/list` token tax, safety annotations, `toolsSchemaSha256` drift detection) scores on every Pull Request — powered by **[Cadinal Terminal](https://cadinal.win)**.
 
 - **Zero API keys required** — calls Cadinal Terminal's public grading endpoints (`https://cadinal.win/api/v1/grade` and `/api/v1/grade-mcp`)
-- **Zero runtime dependencies** — pure Node 20, runs in ~2 seconds with no `npm install`
+- **Zero runtime dependencies** — pure Node 24, runs in ~2 seconds with no `npm install`
 - **Non-spammy PR comments** — updates a single comment in place on every push (`upsert` mode) and writes to the GitHub Job Summary
 - **Optional CI quality gates** — fail PRs on score regressions (`min-score`, `min-mcp-score`) or unexpected MCP tool schema drift (`fail-on-schema-drift`)
 - **Works pre-deploy too** — auto-detects `domain` and `mcp-url` from repo manifests (`CNAME`, `package.json`, `mcp.json`, `server.json`, `agent.json`) and falls back to a static local repository scan when no live endpoint is configured
