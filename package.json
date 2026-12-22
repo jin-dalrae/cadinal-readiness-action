@@ -1,0 +1,30 @@
+{
+  "name": "cadinal-readiness-action",
+  "version": "1.0.0",
+  "description": "GitHub Action that comments live Agent-Readiness & MCP Inspector scores (powered by Cadinal Terminal) on every Pull Request.",
+  "type": "module",
+  "main": "src/index.mjs",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "test": "node --test test/*.test.mjs"
+  },
+  "keywords": [
+    "github-action",
+    "mcp",
+    "model-context-protocol",
+    "agent-readiness",
+    "llms-txt",
+    "a2a",
+    "cadinal",
+    "ai-agents"
+  ],
+  "author": "Cadinal (https://cadinal.win)",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/jin-dalrae/cadinal-readiness-action.git"
+  },
+  "homepage": "https://cadinal.win/?view=grader"
+}

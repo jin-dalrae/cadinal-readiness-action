@@ -1,0 +1,105 @@
+name: 'Cadinal Agent-Readiness & MCP Grader'
+description: 'Comment live Agent-Readiness (llms.txt, A2A, robots.txt) and MCP Server Inspector scores on every Pull Request — powered by Cadinal Terminal.'
+author: 'Cadinal'
+
+branding:
+  icon: 'shield'
+  color: 'orange'
+
+inputs:
+  domain:
+    description: 'Public HTTPS domain or URL to grade for Agent-Readiness (e.g. foxglove.dev). Optional if auto-detect or mcp-url is used.'
+    required: false
+    default: ''
+  mcp-url:
+    description: 'Public HTTPS Streamable HTTP MCP endpoint URL to cold-grade (e.g. https://cadinal.win/mcp). Optional.'
+    required: false
+    default: ''
+  auto-detect:
+    description: 'Auto-detect domain and mcp-url from repository files (CNAME, package.json, mcp.json, server.json, agent.json) when inputs are omitted.'
+    required: false
+    default: 'true'
+  local-scan:
+    description: 'Run a static local repository Agent-Readiness check: "auto" (only when no live domain/mcp-url is set), "always", or "never".'
+    required: false
+    default: 'auto'
+  refresh:
+    description: 'Force a fresh live scan instead of using Cadinal Terminal cache (rate-limited to 6 fresh scans / 10 min per IP).'
+    required: false
+    default: 'false'
+  list-in-directory:
+    description: 'Allow graded MCP endpoints to be listed in the public Cadinal Live MCP Directory.'
+    required: false
+    default: 'true'
+  min-score:
+    description: 'Minimum Agent-Readiness score (0-100) required to pass CI. Leave empty to disable.'
+    required: false
+    default: ''
+  min-mcp-score:
+    description: 'Minimum MCP Readiness score (0-100) required to pass CI. Leave empty to disable.'
+    required: false
+    default: ''
+  min-local-score:
+    description: 'Minimum local repository readiness score (0-100) required to pass CI. Leave empty to disable.'
+    required: false
+    default: ''
+  fail-on-schema-drift:
+    description: 'Fail the workflow if the MCP server tools/list SHA-256 schema drifted from the previous audit.'
+    required: false
+    default: 'false'
+  comment:
+    description: 'Post or update a Pull Request comment with the readiness scorecard.'
+    required: false
+    default: 'true'
+  comment-mode:
+    description: 'PR comment behavior: "upsert" (update existing Cadinal comment in place) or "new" (always create a new comment).'
+    required: false
+    default: 'upsert'
+  github-token:
+    description: 'GitHub token with pull-requests: write permission for posting PR comments.'
+    required: false
+    default: ${{ github.token }}
+  api-base-url:
+    description: 'Cadinal Terminal API origin (defaults to https://cadinal.win).'
+    required: false
+    default: 'https://cadinal.win'
+  working-directory:
+    description: 'Repository directory to inspect for auto-detect and local-scan.'
+    required: false
+    default: '.'
+
+outputs:
+  score:
+    description: 'Live Agent-Readiness score (0-100) for the graded domain.'
+  grade:
+    description: 'Live Agent-Readiness letter grade (A+ through F).'
+  report-url:
+    description: 'Interactive Cadinal Terminal Agent-Readiness report URL.'
+  receipt-url:
+    description: 'Immutable UUID audit receipt URL (if available).'
+  badge-url:
+    description: 'Live SVG badge URL for Agent-Readiness.'
+  badge-markdown:
+    description: 'Copy-pasteable README Markdown badge for Agent-Readiness.'
+  mcp-score:
+    description: 'Live Cold-Grade MCP Inspector score (0-100).'
+  mcp-grade:
+    description: 'Live MCP letter grade (A+ through F).'
+  mcp-tool-count:
+    description: 'Number of tools advertised by the MCP server.'
+  mcp-schema-drifted:
+    description: 'Whether the MCP tools/list schema SHA-256 drifted from the prior audit ("true" or "false").'
+  mcp-report-url:
+    description: 'Interactive Cadinal Terminal MCP Directory report URL.'
+  mcp-receipt-url:
+    description: 'Immutable UUID MCP audit receipt URL (if available).'
+  mcp-badge-url:
+    description: 'Live SVG badge URL for MCP Readiness.'
+  local-score:
+    description: 'Local repository static Agent-Readiness score (0-100), if local-scan ran.'
+  local-grade:
+    description: 'Local repository static Agent-Readiness letter grade, if local-scan ran.'
+
+runs:
+  using: 'node20'
+  main: 'src/index.mjs'
